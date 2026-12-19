@@ -80,6 +80,7 @@
 
         .dashboard-shell table { border-collapse: separate; border-spacing: 0; }
         .dashboard-shell thead { border-bottom: 1px solid #e7edf3; }
+        .user-id { overflow-wrap: anywhere; word-break: break-all; }
         .dashboard-shell th {
             color: #718397 !important;
             font-size: 10px;
@@ -727,7 +728,7 @@
                             <div class="w-9 h-9 bg-brand-600/20 text-brand-600 rounded-full flex items-center justify-center font-bold">${(user.displayName || 'U').charAt(0)}</div>
                             <div>
                                 <div>${user.displayName || 'User'} <span class="text-xs text-slate-500 font-normal">@${user.username || 'user'}</span></div>
-                                <div class="text-xs text-slate-400">${uid.substring(0, 10)}...</div>
+                                <div class="user-id text-xs text-slate-400 font-mono">${uid}</div>
                             </div>
                         </td>
                         <td class="px-4 py-4 text-slate-600">${user.email || 'N/A'}</td>
