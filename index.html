@@ -110,6 +110,76 @@
             box-shadow: 0 0 0 3px rgba(34, 158, 217, .12);
         }
 
+        .overview-chart-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .verification-donut {
+            align-items: center;
+            background: conic-gradient(#229ed9 0 var(--verified-share, 0%), #e8eef3 var(--verified-share, 0%) 100%);
+            border-radius: 50%;
+            display: flex;
+            height: 156px;
+            justify-content: center;
+            position: relative;
+            width: 156px;
+        }
+
+        .verification-donut::before {
+            background: #fff;
+            border-radius: 50%;
+            content: "";
+            inset: 18px;
+            position: absolute;
+        }
+
+        .verification-donut-center {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .verification-donut-center strong { color: #172b3a; font-size: 30px; line-height: 1; }
+        .verification-donut-center span { color: #718397; font-size: 11px; margin-top: 6px; }
+        .chart-legend-row { align-items: center; display: flex; gap: 9px; }
+        .chart-legend-dot { border-radius: 50%; height: 9px; width: 9px; }
+        .chart-bar-track { background: #edf2f6; border-radius: 999px; height: 9px; overflow: hidden; }
+        .chart-bar-fill { border-radius: inherit; height: 100%; min-width: 0; transition: width .35s ease; }
+        .quick-action {
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e4ebf1;
+            border-radius: 14px;
+            color: #23384a;
+            display: flex;
+            gap: 12px;
+            min-height: 64px;
+            padding: 12px 14px;
+            text-align: left;
+            transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+            width: 100%;
+        }
+        .quick-action:hover {
+            border-color: #9bd5f0;
+            box-shadow: 0 6px 18px rgba(34, 158, 217, .1);
+            transform: translateY(-1px);
+        }
+        .quick-action:focus-visible { outline: 3px solid rgba(34, 158, 217, .3); outline-offset: 2px; }
+        .quick-action-icon {
+            align-items: center;
+            background: #e8f5fc;
+            border-radius: 10px;
+            color: #168ac4;
+            display: inline-flex;
+            flex: 0 0 36px;
+            height: 36px;
+            justify-content: center;
+        }
+
         .dashboard-shell button.text-white,
         .dashboard-shell .bg-brand-600.text-white { color: #fff !important; }
         .login-card button.text-white { color: #fff !important; }
@@ -163,6 +233,10 @@
             .page-heading { align-items: flex-start; flex-direction: column; }
             .admin-email-label { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         }
+
+        @media (max-width: 900px) {
+            .overview-chart-grid { grid-template-columns: 1fr; }
+        }
     </style>
     <!-- Firebase Web SDK v10 -->
     <script type="module">
@@ -205,6 +279,7 @@
                 loginSection.classList.add('hidden');
                 dashboardSection.classList.remove('hidden');
                 adminEmailSpan.innerText = user.email;
+                switchTab('tab-overview');
                 loadFullAdminConsole();
             } else {
                 if (user) {
@@ -244,7 +319,10 @@
             </div>
             <p class="sidebar-caption px-3 mb-3 text-[10px] font-bold tracking-[.18em] text-slate-400">WORKSPACE</p>
             <nav class="space-y-1" aria-label="Admin sections">
-                <button onclick="switchTab('tab-users')" id="btn-tab-users" class="admin-nav-link nav-active" aria-current="page" title="Users">
+                <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="admin-nav-link nav-active" aria-current="page" title="Dashboard">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg></span><span class="sidebar-label text-sm font-semibold">Dashboard</span>
+                </button>
+                <button onclick="switchTab('tab-users')" id="btn-tab-users" class="admin-nav-link" title="Users">
                     <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="sidebar-label text-sm font-semibold">Users</span>
                 </button>
                 <button onclick="switchTab('tab-reports')" id="btn-tab-reports" class="admin-nav-link" title="Reports and moderation">
@@ -286,14 +364,119 @@
                 <div class="page-heading">
                     <div>
                         <p class="text-[10px] font-bold tracking-[.18em] text-brand-600 mb-2">ADMINISTRATION</p>
-                        <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-slate-900">Users</h1>
-                        <p id="page-description" class="text-sm text-slate-500 mt-2">Manage accounts, verification, and access.</p>
+                        <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-slate-900">Dashboard</h1>
+                        <p id="page-description" class="text-sm text-slate-500 mt-2">A live overview of users and moderation activity.</p>
                     </div>
                     <span class="status-chip"><span class="status-dot"></span>fram-and-go</span>
                 </div>
 
-            <!-- Tab 1: Users Management -->
-            <div id="tab-users" class="space-y-6">
+            <section id="tab-overview" class="space-y-6" aria-label="Dashboard overview">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
+                        <p class="text-slate-500 text-xs font-semibold uppercase tracking-wide">Total users</p>
+                        <p id="overview-total-users" class="text-3xl font-black text-slate-900 mt-3">—</p>
+                        <p class="text-xs text-slate-400 mt-2">Registered accounts</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
+                        <p class="text-slate-500 text-xs font-semibold uppercase tracking-wide">Verified users</p>
+                        <p id="overview-verified-users" class="text-3xl font-black text-emerald-600 mt-3">—</p>
+                        <p class="text-xs text-slate-400 mt-2">Approved profiles</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
+                        <p class="text-slate-500 text-xs font-semibold uppercase tracking-wide">Reports</p>
+                        <p id="overview-reports" class="text-3xl font-black text-amber-600 mt-3">—</p>
+                        <p class="text-xs text-slate-400 mt-2">Report records</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
+                        <p class="text-slate-500 text-xs font-semibold uppercase tracking-wide">Ban appeals</p>
+                        <p id="overview-appeals" class="text-3xl font-black text-brand-600 mt-3">—</p>
+                        <p class="text-xs text-slate-400 mt-2">Appeal records</p>
+                    </div>
+                </div>
+
+                <div class="overview-chart-grid">
+                    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl" aria-labelledby="verification-chart-title">
+                        <div class="mb-6">
+                            <h2 id="verification-chart-title" class="text-base font-bold text-slate-900">Account verification</h2>
+                            <p class="text-xs text-slate-500 mt-1">Verified accounts compared with standard accounts</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-8">
+                            <div id="verification-donut" class="verification-donut" role="img" aria-label="User verification chart">
+                                <div class="verification-donut-center">
+                                    <strong id="verification-share">0%</strong>
+                                    <span>verified</span>
+                                </div>
+                            </div>
+                            <div class="space-y-4 w-full">
+                                <div class="chart-legend-row">
+                                    <span class="chart-legend-dot" style="background:#229ed9"></span>
+                                    <span class="text-sm text-slate-600 flex-1">Verified</span>
+                                    <strong id="chart-verified-count" class="text-sm text-slate-900">0</strong>
+                                </div>
+                                <div class="chart-legend-row">
+                                    <span class="chart-legend-dot" style="background:#dfe8ef"></span>
+                                    <span class="text-sm text-slate-600 flex-1">Standard</span>
+                                    <strong id="chart-standard-count" class="text-sm text-slate-900">0</strong>
+                                </div>
+                                <div class="border-t border-slate-100 pt-4 flex justify-between text-xs">
+                                    <span class="text-slate-500">Suspended accounts</span>
+                                    <strong id="chart-suspended-count" class="text-slate-700">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl" aria-labelledby="moderation-chart-title">
+                        <div class="mb-6">
+                            <h2 id="moderation-chart-title" class="text-base font-bold text-slate-900">Moderation overview</h2>
+                            <p class="text-xs text-slate-500 mt-1">Current report and appeal records</p>
+                        </div>
+                        <div class="space-y-7 pt-2">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-slate-600">Reports</span>
+                                    <strong id="chart-reports-count" class="text-sm text-slate-900">0</strong>
+                                </div>
+                                <div class="chart-bar-track"><div id="chart-reports-bar" class="chart-bar-fill" style="background:#f3b33d;width:0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-slate-600">Ban appeals</span>
+                                    <strong id="chart-appeals-count" class="text-sm text-slate-900">0</strong>
+                                </div>
+                                <div class="chart-bar-track"><div id="chart-appeals-bar" class="chart-bar-fill" style="background:#229ed9;width:0%"></div></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl" aria-labelledby="quick-actions-title">
+                    <div class="mb-5">
+                        <h2 id="quick-actions-title" class="text-base font-bold text-slate-900">Quick actions</h2>
+                        <p class="text-xs text-slate-500 mt-1">Jump directly to a management task</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+                        <button type="button" class="quick-action" onclick="switchTab('tab-users')">
+                            <span class="quick-action-icon" aria-hidden="true">♙</span><span class="text-sm font-semibold">Manage users</span>
+                        </button>
+                        <button type="button" class="quick-action" onclick="switchTab('tab-reports')">
+                            <span class="quick-action-icon" aria-hidden="true">⚑</span><span class="text-sm font-semibold">Review reports</span>
+                        </button>
+                        <button type="button" class="quick-action" onclick="switchTab('tab-appeals')">
+                            <span class="quick-action-icon" aria-hidden="true">⚖</span><span class="text-sm font-semibold">Review appeals</span>
+                        </button>
+                        <button type="button" class="quick-action" onclick="switchTab('tab-coins')">
+                            <span class="quick-action-icon" aria-hidden="true">◉</span><span class="text-sm font-semibold">Grant SM Coins</span>
+                        </button>
+                        <button type="button" class="quick-action" onclick="switchTab('tab-broadcast')">
+                            <span class="quick-action-icon" aria-hidden="true">↗</span><span class="text-sm font-semibold">Publish update</span>
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Tab: Users Management -->
+            <div id="tab-users" class="hidden space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Total Users</p>
@@ -472,6 +655,7 @@
 
         window.switchTab = function(tabId) {
             const pages = {
+                'tab-overview': ['Dashboard', 'A live overview of users and moderation activity.'],
                 'tab-users': ['Users', 'Manage accounts, verification, and access.'],
                 'tab-reports': ['Reports & Moderation', 'Review and resolve user safety reports.'],
                 'tab-appeals': ['Ban Appeals', 'Review suspension appeals and make decisions.'],
@@ -497,7 +681,34 @@
             });
             document.getElementById('page-title').textContent = selectedPage[0];
             document.getElementById('page-description').textContent = selectedPage[1];
+            document.getElementById('page-subtitle').textContent = selectedPage[0] + ' workspace';
         };
+
+        function renderDashboardOverview(metrics) {
+            const standardCount = Math.max(metrics.users - metrics.verified, 0);
+            const verificationShare = metrics.users > 0 ? Math.round((metrics.verified / metrics.users) * 100) : 0;
+            const largestQueue = Math.max(metrics.reports, metrics.appeals);
+
+            document.getElementById('overview-total-users').textContent = metrics.users;
+            document.getElementById('overview-verified-users').textContent = metrics.verified;
+            document.getElementById('overview-reports').textContent = metrics.reports;
+            document.getElementById('overview-appeals').textContent = metrics.appeals;
+            document.getElementById('verification-share').textContent = verificationShare + '%';
+            document.getElementById('chart-verified-count').textContent = metrics.verified;
+            document.getElementById('chart-standard-count').textContent = standardCount;
+            document.getElementById('chart-suspended-count').textContent = metrics.suspended;
+            document.getElementById('chart-reports-count').textContent = metrics.reports;
+            document.getElementById('chart-appeals-count').textContent = metrics.appeals;
+            document.getElementById('verification-donut').style.setProperty('--verified-share', verificationShare + '%');
+            document.getElementById('verification-donut').setAttribute(
+                'aria-label',
+                `${verificationShare}% verified: ${metrics.verified} verified and ${standardCount} standard accounts`
+            );
+            document.getElementById('chart-reports-bar').style.width =
+                largestQueue > 0 ? (metrics.reports / largestQueue) * 100 + '%' : '0%';
+            document.getElementById('chart-appeals-bar').style.width =
+                largestQueue > 0 ? (metrics.appeals / largestQueue) * 100 + '%' : '0%';
+        }
 
         async function loadFullAdminConsole() {
             try {
@@ -505,6 +716,7 @@
                 const usersSnap = await window.getDocs(window.collection(window.appDb, "users"));
                 document.getElementById('stat-total-users').innerText = usersSnap.size;
                 let verifiedCount = 0;
+                let suspendedCount = 0;
 
                 const usersTbody = document.getElementById('users-table-body');
                 const vaultTbody = document.getElementById('vault-table-body');
@@ -518,6 +730,7 @@
                     const suspended = user.suspended || false;
                     const pubKey = user.e2eePublicKey || user.publicKey || "N/A";
                     if (isVerified) verifiedCount++;
+                    if (suspended) suspendedCount++;
 
                     // Users Table Row
                     const tr = document.createElement('tr');
@@ -608,6 +821,14 @@
                             </td>
                         `;
                         appealsTbody.appendChild(tr);
+                    });
+
+                    renderDashboardOverview({
+                        users: usersSnap.size,
+                        verified: verifiedCount,
+                        suspended: suspendedCount,
+                        reports: reportsSnap.size,
+                        appeals: appealsSnap.size
                     });
                 }
 
