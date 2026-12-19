@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotha Boli - Enterprise Admin Console (SM Systems)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#eef2ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Firebase Web SDK v10 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, deleteDoc, getDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAddlvHsYmUu7YDP4QZouhCPTA3Oh4LK0E",
+            authDomain: "fram-and-go.firebaseapp.com",
+            projectId: "fram-and-go",
+            storageBucket: "fram-and-go.firebasestorage.app",
+            messagingSenderId: "781295119002",
+            appId: "1:781295119002:web:a1d69f14ca8394c8dc188ed"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const ADMIN_EMAIL = "mdswampodsarkar007@gmail.com";
+
+        window.appAuth = auth;
+        window.appDb = db;
+        window.GoogleAuthProvider = GoogleAuthProvider;
+        window.signInWithPopup = signInWithPopup;
+        window.signOut = signOut;
+        window.ADMIN_EMAIL = ADMIN_EMAIL;
+        window.updateDoc = updateDoc;
+        window.doc = doc;
+        window.setDoc = setDoc;
+        window.collection = collection;
+        window.getDocs = getDocs;
+
+        onAuthStateChanged(auth, async (user) => {
+            const loginSection = document.getElementById('login-section');
+            const dashboardSection = document.getElementById('dashboard-section');
+            const adminEmailSpan = document.getElementById('admin-email');
+
+            if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                adminEmailSpan.innerText = user.email;
+                loadEnterpriseData();
+            } else {
+                if (user) {
+                    alert("Access Denied: Only root admin (" + ADMIN_EMAIL + ") can access this Enterprise Console.");
+                    signOut(auth);
+                }
+                loginSection.classList.remove('hidden');
+                dashboardSection.classList.add('hidden');
+            }
+        });
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Login Section -->
+    <div id="login-section" class="flex items-center justify-center min-h-screen p-6">
+        <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-brand-600/20 text-brand-500 rounded-2xl mx-auto flex items-center justify-center mb-6 border border-brand-500/30 font-black text-2xl">SM</div>
+            <h1 class="text-2xl font-black text-white mb-2">Enterprise Admin Portal</h1>
+            <p class="text-slate-400 text-sm mb-8">WhatsApp & Telegram Grade Management Console</p>
+            <button onclick="handleAdminLogin()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-2xl transition duration-200 shadow-lg shadow-brand-600/30 flex items-center justify-center gap-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                Sign In with Root Admin Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="hidden min-h-screen flex flex-col">
+        <!-- Top Navbar -->
+        <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center font-black text-white text-lg shadow-md shadow-brand-600/30">SM</div>
+                <div>
+                    <h2 class="font-extrabold text-lg text-white leading-tight">Enterprise Admin Center</h2>
+                    <p class="text-xs text-slate-400">Connected to SM Cloud Engine (fram-and-go)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="admin-email" class="text-xs bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-full font-medium"></span>
+                <button onclick="handleLogout()" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold px-4 py-2 rounded-xl transition">Sign Out</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+            <!-- Tabs Navigation -->
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-4">
+                <button onclick="switchTab('tab-users')" id="btn-tab-users" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white transition shadow-md shadow-brand-600/30">👥 Users Management</button>
+                <button onclick="switchTab('tab-broadcast')" id="btn-tab-broadcast" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">🚀 App Update & Broadcast</button>
+                <button onclick="switchTab('tab-coins')" id="btn-tab-coins" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">🪙 SM Coins & Economy</button>
+            </div>
+
+            <!-- Tab 1: Users Management -->
+            <div id="tab-users" class="space-y-6">
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <p class="text-slate-400 text-sm font-medium mb-1">Total Users</p>
+                        <h3 id="stat-total-users" class="text-3xl font-black text-white">Loading…</h3>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <p class="text-slate-400 text-sm font-medium mb-1">Active Ban Appeals</p>
+                        <h3 id="stat-total-appeals" class="text-3xl font-black text-amber-400">0</h3>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <p class="text-slate-400 text-sm font-medium mb-1">Active Chat Rooms</p>
+                        <h3 id="stat-total-chats" class="text-3xl font-black text-brand-400">Active</h3>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <p class="text-slate-400 text-sm font-medium mb-1">Server Status</p>
+                        <h3 class="text-3xl font-black text-emerald-400">Online 🟢</h3>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+                    <h3 class="text-lg font-bold text-white mb-4">Registered Directory Accounts</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-950 text-xs uppercase text-slate-400">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-l-xl">User Profile</th>
+                                    <th class="px-4 py-3">Email Address</th>
+                                    <th class="px-4 py-3">Badge Status</th>
+                                    <th class="px-4 py-3 rounded-r-xl text-right">Moderation Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-slate-800">
+                                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">Loading directory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: App Update & Broadcast -->
+            <div id="tab-broadcast" class="hidden space-y-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl max-w-2xl">
+                    <h3 class="text-lg font-bold text-white mb-2">🚀 Broadcast App OTA Update</h3>
+                    <p class="text-slate-400 text-sm mb-6">Publish a new version configuration to prompt all users in-app to update instantly.</p>
+                    <form onsubmit="handlePublishUpdate(event)" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Version Code</label>
+                                <input type="number" id="up-code" value="2" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Version Name</label>
+                                <input type="text" id="up-name" value="1.1.0" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">APK Direct Download URL</label>
+                            <input type="url" id="up-url" placeholder="https://..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Release Notes</label>
+                            <textarea id="up-notes" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">New features & security enhancements.</textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-md shadow-brand-600/30">Publish Broadcast to All Users</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 3: SM Coins & Economy -->
+            <div id="tab-coins" class="hidden space-y-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl max-w-xl">
+                    <h3 class="text-lg font-bold text-white mb-2">🪙 SM Coins Economy & Grant</h3>
+                    <p class="text-slate-400 text-sm mb-6">Award promotional SM Coins to any user account instantly.</p>
+                    <form onsubmit="handleGrantCoins(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">User UID</label>
+                            <input type="text" id="coin-uid" placeholder="Paste user UID here" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Coin Amount</label>
+                            <input type="number" id="coin-amount" value="500" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl transition">Grant Coins</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        window.handleAdminLogin = async function() {
+            try {
+                const provider = new window.GoogleAuthProvider();
+                await window.signInWithPopup(window.appAuth, provider);
+            } catch (e) {
+                alert("Login failed: " + e.message);
+            }
+        };
+
+        window.handleLogout = function() {
+            window.signOut(window.appAuth);
+        };
+
+        window.switchTab = function(tabId) {
+            ['tab-users', 'tab-broadcast', 'tab-coins'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById('btn-' + id).className = "px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition";
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white transition shadow-md shadow-brand-600/30";
+        };
+
+        async function loadEnterpriseData() {
+            try {
+                const usersSnap = await window.getDocs(window.collection(window.appDb, "users"));
+                document.getElementById('stat-total-users').innerText = usersSnap.size;
+
+                const tbody = document.getElementById('users-table-body');
+                tbody.innerHTML = "";
+
+                usersSnap.forEach(docSnap => {
+                    const user = docSnap.data();
+                    const uid = docSnap.id;
+                    const isVerified = user.isVerified || false;
+
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-800/50 transition";
+                    tr.innerHTML = `
+                        <td class="px-4 py-4 font-bold text-white flex items-center gap-3">
+                            <div class="w-9 h-9 bg-brand-600/30 text-brand-400 rounded-full flex items-center justify-center font-bold">${(user.displayName || 'U').charAt(0)}</div>
+                            <div>
+                                <div>${user.displayName || 'User'} <span class="text-xs text-slate-500 font-normal">@${user.username || 'user'}</span></div>
+                                <div class="text-xs text-slate-500">${uid.substring(0, 10)}...</div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 text-slate-400">${user.email || 'N/A'}</td>
+                        <td class="px-4 py-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isVerified ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+                                ${isVerified ? 'Verified' : 'Standard'}
+                            </span>
+                        </td>
+                        <td class="px-4 py-4 text-right space-x-2">
+                            <button onclick="toggleVerify('${uid}', ${!isVerified})" class="bg-brand-600/20 text-brand-400 hover:bg-brand-600/30 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                                ${isVerified ? 'Unverify' : 'Verify'}
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                console.error("Error loading enterprise data:", e);
+            }
+        }
+
+        window.toggleVerify = async function(uid, shouldVerify) {
+            try {
+                await window.updateDoc(window.doc(window.appDb, "users", uid), {
+                    isVerified: shouldVerify,
+                    verificationStatus: shouldVerify ? "verified" : "none"
+                });
+                alert("User verification status updated!");
+                loadEnterpriseData();
+            } catch (e) {
+                alert("Failed: " + e.message);
+            }
+        };
+
+        window.handlePublishUpdate = async function(event) {
+            event.preventDefault();
+            const code = parseInt(document.getElementById('up-code').value);
+            const name = document.getElementById('up-name').value;
+            const url = document.getElementById('up-url').value;
+            const notes = document.getElementById('up-notes').value;
+
+            try {
+                await window.setDoc(window.doc(window.appDb, "config", "app_version"), {
+                    versionCode: code,
+                    versionName: name,
+                    apkUrl: url,
+                    forceUpdate: false,
+                    releaseNotes: notes
+                });
+                alert("App update broadcast published successfully!");
+            } catch (e) {
+                alert("Failed: " + e.message);
+            }
+        };
+
+        window.handleGrantCoins = async function(event) {
+            event.preventDefault();
+            const uid = document.getElementById('coin-uid').value.trim();
+            const amount = parseInt(document.getElementById('coin-amount').value);
+
+            try {
+                const coinRef = window.doc(window.appDb, "coins", uid);
+                const snap = await getDoc(coinRef);
+                const current = snap.exists() ? (snap.data().coins || 0) : 150;
+                await window.setDoc(coinRef, { userId: uid, coins: current + amount }, { merge: true });
+                alert("Successfully granted " + amount + " SM Coins!");
+                document.getElementById('coin-uid').value = "";
+            } catch (e) {
+                alert("Failed to grant coins: " + e.message);
+            }
+        };
+    </script>
+</body>
+</html>
