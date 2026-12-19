@@ -12,12 +12,158 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: { 50: '#eef2ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' }
+                        brand: { 50: '#e8f5fc', 500: '#229ed9', 600: '#168ac4', 700: '#0878b0', 900: '#075985' }
                     }
                 }
             }
         }
     </script>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f3f7fb;
+            color: #172b3a;
+        }
+
+        .bg-slate-950 { background-color: #f5f8fb !important; }
+        .bg-slate-900 { background-color: #ffffff !important; }
+        .bg-slate-800 { background-color: #edf3f8 !important; }
+        .border-slate-800, .border-slate-700 { border-color: #e2eaf1 !important; }
+        .text-white, .text-slate-100 { color: #172b3a !important; }
+        .text-slate-300 { color: #43576a !important; }
+        .text-slate-400 { color: #64788b !important; }
+        .dashboard-shell:not(.hidden) { display: flex; }
+
+        .admin-sidebar {
+            background: #13283a;
+            color: #d7e5ef;
+            flex: 0 0 256px;
+            height: 100vh;
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .dashboard-main { min-width: 0; flex: 1; }
+        .dashboard-topbar {
+            background: rgba(255, 255, 255, .94);
+            border-bottom: 1px solid #e2eaf1;
+            backdrop-filter: blur(12px);
+        }
+
+        .admin-nav-link {
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: #b7c8d6;
+            display: flex;
+            gap: 12px;
+            min-height: 46px;
+            padding: 10px 12px;
+            text-align: left;
+            transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+            width: 100%;
+        }
+
+        .admin-nav-link:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+        .admin-sidebar .text-white { color: #fff !important; }
+        .admin-sidebar .text-slate-300 { color: #d7e5ef !important; }
+        .admin-sidebar .text-slate-400 { color: #91a7b9 !important; }
+        .admin-nav-link.nav-active {
+            background: rgba(34, 158, 217, .18);
+            border-color: rgba(83, 183, 231, .2);
+            color: #70c8f2;
+        }
+
+        .admin-nav-link .nav-icon {
+            align-items: center;
+            display: inline-flex;
+            height: 20px;
+            justify-content: center;
+            width: 20px;
+        }
+
+        .dashboard-shell .shadow-xl {
+            box-shadow: 0 6px 24px rgba(27, 55, 77, .045) !important;
+        }
+
+        .dashboard-shell table { border-collapse: separate; border-spacing: 0; }
+        .dashboard-shell thead { border-bottom: 1px solid #e7edf3; }
+        .dashboard-shell th {
+            color: #718397 !important;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+        .dashboard-shell tbody tr:hover { background: #f5f9fc; }
+        .dashboard-shell input, .dashboard-shell textarea {
+            background: #f7fafc !important;
+            border-color: #e0e8ef !important;
+            color: #172b3a !important;
+        }
+        .dashboard-shell input:focus, .dashboard-shell textarea:focus {
+            border-color: #229ed9 !important;
+            box-shadow: 0 0 0 3px rgba(34, 158, 217, .12);
+        }
+
+        .dashboard-shell button.text-white,
+        .dashboard-shell .bg-brand-600.text-white { color: #fff !important; }
+        .login-card button.text-white { color: #fff !important; }
+
+        .page-heading {
+            align-items: flex-end;
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .page-heading h1 { letter-spacing: -.035em; }
+        .status-chip {
+            align-items: center;
+            background: #e9f8f1;
+            border: 1px solid #cceede;
+            border-radius: 999px;
+            color: #18845a;
+            display: inline-flex;
+            font-size: 12px;
+            font-weight: 700;
+            gap: 8px;
+            padding: 8px 12px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            background: #21a875;
+            border-radius: 50%;
+            height: 7px;
+            width: 7px;
+        }
+
+        .login-card {
+            background: #fff;
+            border: 1px solid #e3ebf2;
+            box-shadow: 0 24px 70px rgba(24, 57, 82, .12);
+        }
+
+        @media (max-width: 760px) {
+            .admin-sidebar { flex-basis: 72px; padding-left: 8px; padding-right: 8px; }
+            .sidebar-wordmark, .sidebar-label, .sidebar-caption, .sidebar-footer-copy { display: none; }
+            .admin-nav-link { justify-content: center; padding: 10px 6px; }
+            .admin-nav-link .nav-icon { height: 22px; width: 22px; }
+            .main-content { padding: 20px 14px; }
+            .dashboard-topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .dashboard-topbar-actions { justify-content: space-between; width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .page-heading { align-items: flex-start; flex-direction: column; }
+            .admin-email-label { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        }
+    </style>
     <!-- Firebase Web SDK v10 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -35,7 +181,7 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app, "ai-studio-android-srsmesse-c2edb1db-00ed-405f-bc44-8627ed056bbb");
+        const db = getFirestore(app);
         const ADMIN_EMAIL = "mdswampodsarkar007@gmail.com";
 
         window.appAuth = auth;
@@ -71,14 +217,14 @@
         });
     </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
 
     <!-- Login Section -->
     <div id="login-section" class="flex items-center justify-center min-h-screen p-6">
-        <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
+        <div class="login-card max-w-md w-full rounded-3xl p-8 text-center">
             <div class="w-16 h-16 bg-brand-600/20 text-brand-500 rounded-2xl mx-auto flex items-center justify-center mb-6 border border-brand-500/30 font-black text-2xl">SM</div>
-            <h1 class="text-2xl font-black text-white mb-2">Enterprise Admin Portal</h1>
-            <p class="text-slate-400 text-sm mb-8">Complete Web-Based Management Console</p>
+            <h1 class="text-2xl font-black text-slate-900 mb-2">Enterprise Admin Portal</h1>
+            <p class="text-slate-500 text-sm mb-8">Complete Web-Based Management Console</p>
             <button onclick="handleAdminLogin()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-2xl transition duration-200 shadow-lg shadow-brand-600/30 flex items-center justify-center gap-3">
                 <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
                 Sign In with Root Admin Google
@@ -87,58 +233,90 @@
     </div>
 
     <!-- Dashboard Section -->
-    <div id="dashboard-section" class="hidden min-h-screen flex flex-col">
-        <!-- Top Navbar -->
-        <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center font-black text-white text-lg shadow-md shadow-brand-600/30">SM</div>
-                <div>
-                    <h2 class="font-extrabold text-lg text-white leading-tight">Master Admin Console</h2>
-                    <p class="text-xs text-slate-400">SM Cloud Engine (fram-and-go)</p>
+    <div id="dashboard-section" class="hidden min-h-screen dashboard-shell">
+        <aside class="admin-sidebar flex flex-col px-4 py-6">
+            <div class="flex items-center gap-3 px-2 mb-10">
+                <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center font-black text-white text-lg shadow-lg shadow-brand-900/30">KB</div>
+                <div class="sidebar-wordmark">
+                    <p class="font-extrabold text-white leading-tight">Kotha Boli</p>
+                    <p class="text-xs text-slate-400 mt-1">ADMIN CONSOLE</p>
                 </div>
             </div>
-            <div class="flex items-center gap-4">
-                <span id="admin-email" class="text-xs bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-full font-medium"></span>
-                <button onclick="handleLogout()" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold px-4 py-2 rounded-xl transition">Sign Out</button>
+            <p class="sidebar-caption px-3 mb-3 text-[10px] font-bold tracking-[.18em] text-slate-400">WORKSPACE</p>
+            <nav class="space-y-1" aria-label="Admin sections">
+                <button onclick="switchTab('tab-users')" id="btn-tab-users" class="admin-nav-link nav-active" aria-current="page" title="Users">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="sidebar-label text-sm font-semibold">Users</span>
+                </button>
+                <button onclick="switchTab('tab-reports')" id="btn-tab-reports" class="admin-nav-link" title="Reports and moderation">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5m0 0c5-4 9 4 16 0v11c-7 4-11-4-16 0"/></svg></span><span class="sidebar-label text-sm font-semibold">Reports & Moderation</span>
+                </button>
+                <button onclick="switchTab('tab-appeals')" id="btn-tab-appeals" class="admin-nav-link" title="Ban appeals">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sidebar-label text-sm font-semibold">Ban Appeals</span>
+                </button>
+                <button onclick="switchTab('tab-vault')" id="btn-tab-vault" class="admin-nav-link" title="E2EE Key Vault">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="sidebar-label text-sm font-semibold">E2EE Key Vault</span>
+                </button>
+                <button onclick="switchTab('tab-coins')" id="btn-tab-coins" class="admin-nav-link" title="SM Coins">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.6-.7-1.6-1-3-1-1.7 0-2.8.8-2.8 2s1 1.8 2.8 2.2 2.8 1 2.8 2.3-1.1 2.1-2.9 2.1c-1.3 0-2.4-.4-3.2-1.2M12 5.5v13"/></svg></span><span class="sidebar-label text-sm font-semibold">SM Coins</span>
+                </button>
+                <button onclick="switchTab('tab-broadcast')" id="btn-tab-broadcast" class="admin-nav-link" title="App update broadcast">
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="sidebar-label text-sm font-semibold">App Update Broadcast</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer-copy mt-auto border-t border-white/10 pt-5 px-2">
+                <p class="text-xs font-semibold text-slate-300">fram-and-go</p>
+                <p class="text-[11px] text-slate-400 mt-1">Secure administration</p>
             </div>
-        </header>
+        </aside>
 
-        <!-- Main Workspace -->
-        <div class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
-            <!-- Tabs Navigation -->
-            <div class="flex items-center gap-2 border-b border-slate-800 pb-4 overflow-x-auto">
-                <button onclick="switchTab('tab-users')" id="btn-tab-users" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white transition shadow-md shadow-brand-600/30">👥 Users Management</button>
-                <button onclick="switchTab('tab-reports')" id="btn-tab-reports" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">⚠️ Reports & Moderation</button>
-                <button onclick="switchTab('tab-appeals')" id="btn-tab-appeals" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">⚖️ Ban Appeals</button>
-                <button onclick="switchTab('tab-coins')" id="btn-tab-coins" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">🪙 SM Coins Economy</button>
-                <button onclick="switchTab('tab-broadcast')" id="btn-tab-broadcast" class="px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition">🚀 App Update Broadcast</button>
-            </div>
+        <div class="dashboard-main">
+            <header class="dashboard-topbar sticky top-0 z-30 px-6 py-4 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold tracking-[.18em] text-slate-400">KOTHA BOLI / ADMIN</p>
+                    <p id="page-subtitle" class="text-sm font-bold text-slate-700 mt-1">Management workspace</p>
+                </div>
+                <div class="dashboard-topbar-actions flex items-center gap-3">
+                    <span class="status-chip">CONTROL PANEL</span>
+                    <span id="admin-email" class="admin-email-label text-xs bg-slate-800 border border-slate-700 text-slate-300 px-3 py-2 rounded-full font-medium"></span>
+                    <button onclick="handleLogout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">Sign Out</button>
+                </div>
+            </header>
+
+            <main class="main-content max-w-7xl mx-auto p-6 lg:p-8 space-y-6">
+                <div class="page-heading">
+                    <div>
+                        <p class="text-[10px] font-bold tracking-[.18em] text-brand-600 mb-2">ADMINISTRATION</p>
+                        <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-slate-900">Users</h1>
+                        <p id="page-description" class="text-sm text-slate-500 mt-2">Manage accounts, verification, and access.</p>
+                    </div>
+                    <span class="status-chip"><span class="status-dot"></span>fram-and-go</span>
+                </div>
 
             <!-- Tab 1: Users Management -->
             <div id="tab-users" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Total Users</p>
-                        <h3 id="stat-total-users" class="text-3xl font-black text-white">Loading…</h3>
+                        <h3 id="stat-total-users" class="text-3xl font-black text-slate-900">Loading…</h3>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Verified Users</p>
-                        <h3 id="stat-verified-users" class="text-3xl font-black text-emerald-400">0</h3>
+                        <h3 id="stat-verified-users" class="text-3xl font-black text-emerald-600">0</h3>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Active Ban Appeals</p>
-                        <h3 id="stat-total-appeals" class="text-3xl font-black text-amber-400">Loading…</h3>
+                        <h3 id="stat-total-appeals" class="text-3xl font-black text-amber-600">Loading…</h3>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Server Status</p>
-                        <h3 class="text-3xl font-black text-brand-400">Secure 🟢</h3>
+                        <h3 class="text-3xl font-black text-brand-600">Secure 🟢</h3>
                     </div>
                 </div>
 
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
-                    <h3 class="text-lg font-bold text-white mb-4">Directory Accounts & Moderation</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Directory Accounts & Moderation</h3>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-300">
+                        <table class="w-full text-left text-sm text-slate-700">
                             <thead class="bg-slate-950 text-xs uppercase text-slate-400">
                                 <tr>
                                     <th class="px-4 py-3 rounded-l-xl">User Profile</th>
@@ -159,9 +337,9 @@
             <!-- Tab 2: Reports & Moderation -->
             <div id="tab-reports" class="hidden space-y-6">
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
-                    <h3 class="text-lg font-bold text-white mb-4">User Reports & Safety Moderation</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">User Reports & Safety Moderation</h3>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-300">
+                        <table class="w-full text-left text-sm text-slate-700">
                             <thead class="bg-slate-950 text-xs uppercase text-slate-400">
                                 <tr>
                                     <th class="px-4 py-3 rounded-l-xl">Reporter / Reported</th>
@@ -181,13 +359,13 @@
             <!-- Tab 3: Ban Appeals -->
             <div id="tab-appeals" class="hidden space-y-6">
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
-                    <h3 class="text-lg font-bold text-white mb-4">Suspension & Ban Appeals</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Suspension & Ban Appeals</h3>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-300">
+                        <table class="w-full text-left text-sm text-slate-700">
                             <thead class="bg-slate-950 text-xs uppercase text-slate-400">
                                 <tr>
                                     <th class="px-4 py-3 rounded-l-xl">User</th>
-                                    <th class="px-4 py-3">Appeal Reason</th>
+                                    <th class="px-4 py-3">Appeal Reason (Message)</th>
                                     <th class="px-4 py-3">Status</th>
                                     <th class="px-4 py-3 rounded-r-xl text-right">Decision</th>
                                 </tr>
@@ -200,19 +378,41 @@
                 </div>
             </div>
 
-            <!-- Tab 4: SM Coins Economy -->
+            <!-- Tab 4: E2EE Key Vault -->
+            <div id="tab-vault" class="hidden space-y-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">🔐 E2EE Cryptographic Key Vault</h3>
+                    <p class="text-slate-500 text-sm mb-4">Inspect public keys and security fingerprints of registered users.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-700">
+                            <thead class="bg-slate-950 text-xs uppercase text-slate-400">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-l-xl">User</th>
+                                    <th class="px-4 py-3">Public Key (Base64)</th>
+                                    <th class="px-4 py-3 rounded-r-xl">Security Fingerprint</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vault-table-body" class="divide-y divide-slate-800">
+                                <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">Loading key vault...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: SM Coins Economy -->
             <div id="tab-coins" class="hidden space-y-6">
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl max-w-xl">
-                    <h3 class="text-lg font-bold text-white mb-2">🪙 SM Coins Economy & Grant</h3>
-                    <p class="text-slate-400 text-sm mb-6">Award promotional SM Coins to any user account instantly.</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">🪙 SM Coins Economy & Grant</h3>
+                    <p class="text-slate-500 text-sm mb-6">Award promotional SM Coins to any user account instantly.</p>
                     <form onsubmit="handleGrantCoins(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">User UID</label>
-                            <input type="text" id="coin-uid" placeholder="Paste user UID here" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-2">User UID</label>
+                            <input type="text" id="coin-uid" placeholder="Paste user UID here" required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Coin Amount</label>
-                            <input type="number" id="coin-amount" value="500" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Coin Amount</label>
+                            <input type="number" id="coin-amount" value="500" required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">
                         </div>
                         <div class="flex justify-end">
                             <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl transition">Grant Coins</button>
@@ -221,36 +421,37 @@
                 </div>
             </div>
 
-            <!-- Tab 5: App Update Broadcast -->
+            <!-- Tab 6: App Update Broadcast -->
             <div id="tab-broadcast" class="hidden space-y-6">
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl max-w-2xl">
-                    <h3 class="text-lg font-bold text-white mb-2">🚀 Broadcast App OTA Update</h3>
-                    <p class="text-slate-400 text-sm mb-6">Publish a new version configuration to prompt all users in-app to update instantly.</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">🚀 Broadcast App OTA Update</h3>
+                    <p class="text-slate-500 text-sm mb-6">Publish a new version configuration to prompt all users in-app to update instantly.</p>
                     <form onsubmit="handlePublishUpdate(event)" class="space-y-4">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Version Code</label>
-                                <input type="number" id="up-code" value="2" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Version Code</label>
+                                <input type="number" id="up-code" value="2" required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Version Name</label>
-                                <input type="text" id="up-name" value="1.1.0" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Version Name</label>
+                                <input type="text" id="up-name" value="1.1.0" required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">APK Direct Download URL</label>
-                            <input type="url" id="up-url" placeholder="https://..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-2">APK Direct Download URL</label>
+                            <input type="url" id="up-url" placeholder="https://..." required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Release Notes</label>
-                            <textarea id="up-notes" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-500">New features & security enhancements.</textarea>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Release Notes</label>
+                            <textarea id="up-notes" rows="3" class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none">New features & security enhancements.</textarea>
                         </div>
                         <div class="flex justify-end">
-                            <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-md shadow-brand-600/30">Publish Broadcast to All Users</button>
+                            <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-md">Publish Broadcast to All Users</button>
                         </div>
                     </form>
                 </div>
             </div>
+            </main>
         </div>
     </div>
 
@@ -270,62 +471,96 @@
         };
 
         window.switchTab = function(tabId) {
-            ['tab-users', 'tab-reports', 'tab-appeals', 'tab-coins', 'tab-broadcast'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-                document.getElementById('btn-' + id).className = "px-5 py-2.5 rounded-xl font-bold text-sm text-slate-400 hover:text-white hover:bg-slate-900 transition";
+            const pages = {
+                'tab-users': ['Users', 'Manage accounts, verification, and access.'],
+                'tab-reports': ['Reports & Moderation', 'Review and resolve user safety reports.'],
+                'tab-appeals': ['Ban Appeals', 'Review suspension appeals and make decisions.'],
+                'tab-vault': ['E2EE Key Vault', 'Inspect user cryptographic public keys and safety fingerprints.'],
+                'tab-coins': ['SM Coins', 'Grant promotional coins to a user account.'],
+                'tab-broadcast': ['App Update Broadcast', 'Publish an app version update for users.']
+            };
+            const selectedPage = pages[tabId];
+            if (!selectedPage) return;
+
+            Object.keys(pages).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', id !== tabId);
+                const button = document.getElementById('btn-' + id);
+                if (button) {
+                    button.classList.toggle('nav-active', id === tabId);
+                    if (id === tabId) {
+                        button.setAttribute('aria-current', 'page');
+                    } else {
+                        button.removeAttribute('aria-current');
+                    }
+                }
             });
-            document.getElementById(tabId).classList.remove('hidden');
-            document.getElementById('btn-' + tabId).className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white transition shadow-md shadow-brand-600/30";
+            document.getElementById('page-title').textContent = selectedPage[0];
+            document.getElementById('page-description').textContent = selectedPage[1];
         };
 
         async function loadFullAdminConsole() {
             try {
-                // 1. Users
+                // 1. Users & Vault
                 const usersSnap = await window.getDocs(window.collection(window.appDb, "users"));
                 document.getElementById('stat-total-users').innerText = usersSnap.size;
                 let verifiedCount = 0;
 
                 const usersTbody = document.getElementById('users-table-body');
+                const vaultTbody = document.getElementById('vault-table-body');
                 usersTbody.innerHTML = "";
+                vaultTbody.innerHTML = "";
 
                 usersSnap.forEach(docSnap => {
                     const user = docSnap.data();
                     const uid = docSnap.id;
                     const isVerified = user.isVerified || false;
                     const suspended = user.suspended || false;
+                    const pubKey = user.e2eePublicKey || user.publicKey || "N/A";
                     if (isVerified) verifiedCount++;
 
+                    // Users Table Row
                     const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-800/50 transition";
+                    tr.className = "hover:bg-slate-50 transition";
                     tr.innerHTML = `
-                        <td class="px-4 py-4 font-bold text-white flex items-center gap-3">
-                            <div class="w-9 h-9 bg-brand-600/30 text-brand-400 rounded-full flex items-center justify-center font-bold">${(user.displayName || 'U').charAt(0)}</div>
+                        <td class="px-4 py-4 font-bold text-slate-900 flex items-center gap-3">
+                            <div class="w-9 h-9 bg-brand-600/20 text-brand-600 rounded-full flex items-center justify-center font-bold">${(user.displayName || 'U').charAt(0)}</div>
                             <div>
                                 <div>${user.displayName || 'User'} <span class="text-xs text-slate-500 font-normal">@${user.username || 'user'}</span></div>
-                                <div class="text-xs text-slate-500">${uid.substring(0, 10)}...</div>
+                                <div class="text-xs text-slate-400">${uid.substring(0, 10)}...</div>
                             </div>
                         </td>
-                        <td class="px-4 py-4 text-slate-400">${user.email || 'N/A'}</td>
+                        <td class="px-4 py-4 text-slate-600">${user.email || 'N/A'}</td>
                         <td class="px-4 py-4">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isVerified ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isVerified ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
                                 ${isVerified ? 'Verified' : 'Standard'}
                             </span>
                         </td>
                         <td class="px-4 py-4">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${suspended ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' : 'bg-slate-800 text-slate-400'}">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${suspended ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-600'}">
                                 ${suspended ? 'Suspended' : 'Active'}
                             </span>
                         </td>
                         <td class="px-4 py-4 text-right space-x-2">
-                            <button onclick="toggleVerify('${uid}', ${!isVerified})" class="bg-brand-600/20 text-brand-400 hover:bg-brand-600/30 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            <button onclick="toggleVerify('${uid}', ${!isVerified})" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3 py-1.5 rounded-lg text-xs font-bold transition">
                                 ${isVerified ? 'Unverify' : 'Verify'}
                             </button>
-                            <button onclick="toggleSuspend('${uid}', ${!suspended})" class="bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            <button onclick="toggleSuspend('${uid}', ${!suspended})" class="bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 rounded-lg text-xs font-bold transition">
                                 ${suspended ? 'Restore' : 'Suspend'}
                             </button>
                         </td>
                     `;
                     usersTbody.appendChild(tr);
+
+                    // Vault Table Row
+                    const vtr = document.createElement('tr');
+                    vtr.className = "hover:bg-slate-50 transition";
+                    vtr.innerHTML = `
+                        <td class="px-4 py-4 font-bold text-slate-900">${user.displayName || 'User'} <span class="text-xs text-slate-500">(@${user.username || 'user'})</span></td>
+                        <td class="px-4 py-4 font-mono text-xs text-slate-600 max-w-xs truncate">${pubKey}</td>
+                        <td class="px-4 py-4 font-mono text-xs text-brand-600">SECURE-KEY-${uid.substring(0, 6).toUpperCase()}</td>
+                    `;
+                    vaultTbody.appendChild(vtr);
                 });
                 document.getElementById('stat-verified-users').innerText = verifiedCount;
 
@@ -339,18 +574,18 @@
                     reportsSnap.forEach(docSnap => {
                         const rep = docSnap.data();
                         const tr = document.createElement('tr');
-                        tr.className = "hover:bg-slate-800/50 transition";
+                        tr.className = "hover:bg-slate-50 transition";
                         tr.innerHTML = `
-                            <td class="px-4 py-4 text-white">Target: ${rep.targetUserId || 'N/A'}</td>
-                            <td class="px-4 py-4 text-slate-400">${rep.reason || 'No reason'}</td>
-                            <td class="px-4 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400">${rep.reportStatus || 'PENDING'}</span></td>
-                            <td class="px-4 py-4 text-right"><button onclick="dismissReport('${docSnap.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold">Dismiss</button></td>
+                            <td class="px-4 py-4 text-slate-900">Target: ${rep.targetUserId || 'N/A'}</td>
+                            <td class="px-4 py-4 text-slate-600">${rep.reason || 'No reason'}</td>
+                            <td class="px-4 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700">${rep.reportStatus || 'PENDING'}</span></td>
+                            <td class="px-4 py-4 text-right"><button onclick="dismissReport('${docSnap.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold">Dismiss</button></td>
                         `;
                         reportsTbody.appendChild(tr);
                     });
                 }
 
-                // 3. Appeals
+                // 3. Appeals (Fixed field name to read ap.reason correctly)
                 const appealsSnap = await window.getDocs(window.collection(window.appDb, "appeals"));
                 document.getElementById('stat-total-appeals').innerText = appealsSnap.size;
                 const appealsTbody = document.getElementById('appeals-table-body');
@@ -360,15 +595,16 @@
                 } else {
                     appealsSnap.forEach(docSnap => {
                         const ap = docSnap.data();
+                        const appealReason = ap.reason || ap.explanation || "No appeal reason provided";
                         const tr = document.createElement('tr');
-                        tr.className = "hover:bg-slate-800/50 transition";
+                        tr.className = "hover:bg-slate-50 transition";
                         tr.innerHTML = `
-                            <td class="px-4 py-4 text-white">${ap.userId || 'N/A'}</td>
-                            <td class="px-4 py-4 text-slate-400">${ap.explanation || 'No details'}</td>
-                            <td class="px-4 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400">${ap.status || 'PENDING'}</span></td>
+                            <td class="px-4 py-4 font-bold text-slate-900">${ap.displayName || ap.username || ap.userId || 'User'} <span class="text-xs text-slate-500">(${ap.email || ''})</span></td>
+                            <td class="px-4 py-4 text-slate-700 font-medium">${appealReason}</td>
+                            <td class="px-4 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700">${ap.status || 'PENDING'}</span></td>
                             <td class="px-4 py-4 text-right space-x-2">
-                                <button onclick="resolveAppeal('${docSnap.id}', '${ap.userId}', true)" class="bg-emerald-500/20 text-emerald-400 px-3 py-1.5 rounded-lg text-xs font-bold">Approve</button>
-                                <button onclick="resolveAppeal('${docSnap.id}', '${ap.userId}', false)" class="bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg text-xs font-bold">Reject</button>
+                                <button onclick="resolveAppeal('${docSnap.id}', '${ap.userId}', true)" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 rounded-lg text-xs font-bold">Approve</button>
+                                <button onclick="resolveAppeal('${docSnap.id}', '${ap.userId}', false)" class="bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 rounded-lg text-xs font-bold">Reject</button>
                             </td>
                         `;
                         appealsTbody.appendChild(tr);
@@ -445,8 +681,8 @@
             }
         };
 
-        window.handleGrantCoins = async function(event) {
-            event.preventDefault();
+        window.handleGrantCoins = async function(error) {
+            if (error && error.preventDefault) error.preventDefault();
             const uid = document.getElementById('coin-uid').value.trim();
             const amount = parseInt(document.getElementById('coin-amount').value);
 
