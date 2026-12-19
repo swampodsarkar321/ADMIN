@@ -4,20 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kotha Boli - Enterprise Admin Console (SM Systems)</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: { 50: '#e8f5fc', 500: '#229ed9', 600: '#168ac4', 700: '#0878b0', 900: '#075985' }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./assets/admin-tailwind.css">
     <style>
         :root {
             color-scheme: light;
@@ -255,7 +242,7 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = getFirestore(app, "ai-studio-android-srsmesse-c2edb1db-00ed-405f-bc44-8627ed056bbb");
         const ADMIN_EMAIL = "mdswampodsarkar007@gmail.com";
 
         window.appAuth = auth;
