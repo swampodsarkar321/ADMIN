@@ -35,7 +35,7 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = getFirestore(app, "ai-studio-android-srsmesse-c2edb1db-00ed-405f-bc44-8627ed056bbb");
         const ADMIN_EMAIL = "mdswampodsarkar007@gmail.com";
 
         window.appAuth = auth;
@@ -116,7 +116,7 @@
 
             <!-- Tab 1: Users Management -->
             <div id="tab-users" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Total Users</p>
                         <h3 id="stat-total-users" class="text-3xl font-black text-white">Loading…</h3>
@@ -124,6 +124,10 @@
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Verified Users</p>
                         <h3 id="stat-verified-users" class="text-3xl font-black text-emerald-400">0</h3>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <p class="text-slate-400 text-sm font-medium mb-1">Active Ban Appeals</p>
+                        <h3 id="stat-total-appeals" class="text-3xl font-black text-amber-400">Loading…</h3>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
                         <p class="text-slate-400 text-sm font-medium mb-1">Server Status</p>
